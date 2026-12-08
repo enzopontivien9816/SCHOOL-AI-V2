@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEBSTART - Apprendre à créer des sites</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080b16;
+  color: white;
+}
+
+/* ANIMATION INTRO */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #080b16;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: disparition 1s ease 4s forwards;
+}
+
+.personnage {
+  font-size: 130px;
+  animation: saut 0.4s infinite alternate;
+}
+
+.cri {
+  font-size: 75px;
+  font-weight: 1000;
+  color: #51e2d0;
+  animation: zoom 0.4s infinite alternate;
+}
+
+.intro p {
+  margin-top: 20px;
+  color: #aaa;
+}
+
+@keyframes saut {
+  to { transform: translateY(-25px) rotate(5deg); }
+}
+
+@keyframes zoom {
+  to { transform: scale(1.15); }
+}
+
+@keyframes disparition {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* NAVIGATION */
+header {
+  background: #10182b;
+  padding: 22px;
+  border-bottom: 1px solid #293754;
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #51e2d0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+/* ACCUEIL */
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #51e2d0;
+}
+
+.hero p {
+  color: #aab4ca;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 16px 25px;
+  background: #596eff;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* COURS */
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.carte {
+  background: #151f35;
+  padding: 25px;
+  border: 1px solid #293754;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.carte:hover {
+  transform: translateY(-8px);
+  border-color: #51e2d0;
+}
+
+.carte h3 {
+  color: #51e2d0;
+  margin-bottom: 15px;
+}
+
+.carte p {
+  color: #aab4ca;
+  line-height: 1.6;
+}
+
+.exemple {
+  background: white;
+  color: #17213a;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.exemple h2 {
+  color: royalblue;
+}
+
+.exemple button {
+  background: royalblue;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+pre {
+  background: #050914;
+  padding: 20px;
+  border-radius: 12px;
+  color: #75e6d3;
+  overflow-x: auto;
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #aaa;
+  border-top: 1px solid #293754;
+}
+
+@media(max-width:700px) {
+  .cartes {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRODUCTION -->
+<div class="intro">
+  <div class="personnage">🧍</div>
+  <div class="cri">YAHHH !</div>
+  <p>Bienvenue dans WEBSTART !</p>
+</div>
+
+<!-- MENU -->
+<header>
+<nav>
+  <div class="logo">WEBSTART ⚡</div>
+  <div>
+    <a href="#cours">Cours</a>
+    <a href="#html">HTML</a>
+    <a href="#css">CSS</a>
+    <a href="#javascript">JavaScript</a>
+  </div>
+</nav>
+</header>
+
+<!-- ACCUEIL -->
+<div class="hero">
+  <h1>Apprends à créer<br>des sites <span>WEB !</span></h1>
+
+  <p>
+    Découvre le développement web.
+    Apprends à construire tes propres sites,
+    à créer des animations et à programmer.
+  </p>
+
+  <a href="#cours" class="btn">COMMENCER À APPRENDRE 🚀</a>
+</div>
+
+<!-- COURS -->
+<section id="cours">
+<h2>📚 Ton parcours</h2>
+
+<div class="cartes">
+
+<div class="carte" id="html">
+  <h3>01 — HTML</h3>
+  <p>
+    Apprends à créer la structure de ton site.
+    Titres, textes, images, boutons et liens.
+  </p>
+</div>
+
+<div class="carte" id="css">
+  <h3>02 — CSS</h3>
+  <p>
+    Apprends à créer de beaux designs,
+    des couleurs, des effets et des animations.
+  </p>
+</div>
+
+<div class="carte" id="javascript">
+  <h3>03 — JavaScript</h3>
+  <p>
+    Apprends à programmer des boutons,
+    des menus et des fonctionnalités interactives.
+  </p>
+</div>
+
+</div>
+</section>
+
+<!-- PREMIER EXERCICE -->
+<section>
+<h2>💻 Ton premier code</h2>
+
+<pre>
+&lt;h1&gt;Salut le monde !&lt;/h1&gt;
+&lt;p&gt;Je crée mon premier site.&lt;/p&gt;
+
+&lt;style&gt;
+h1 {
+  color: blue;
+}
+&lt;/style&gt;
+</pre>
+
+<div class="exemple">
+  <h2>Salut le monde !</h2>
+  <p>Je crée mon premier site.</p>
+  <br>
+  <button onclick="document.getElementById('message').textContent='Bravo ! Tu viens de programmer ton premier bouton ! 🎉'">
+    Clique ici !
+  </button>
+  <p id="message"></p>
+</div>
+</section>
+
+<!-- CONSEILS -->
+<section>
+<h2>🚀 Les conseils du développeur</h2>
+
+<div class="cartes">
+  <div class="carte">
+    <h3>💡 Expérimente</h3>
+    <p>Teste de nouvelles idées et découvre comment fonctionne le code.</p>
+  </div>
+
+  <div class="carte">
+    <h3>🔥 Entraîne-toi</h3>
+    <p>Construis des petits projets pour progresser.</p>
+  </div>
+
+  <div class="carte">
+    <h3>🌍 Invente</h3>
+    <p>Imagine tes propres sites et donne vie à tes idées.</p>
+  </div>
+</div>
+</section>
+
+<footer>
+  WEBSTART ⚡ — Apprendre à créer le web.
+</footer>
+
+</body>
+</html>
